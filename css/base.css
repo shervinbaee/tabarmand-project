@@ -1,0 +1,137 @@
+/* Design tokens (Dual-Mode Liquid Glass: dark default and frosted light), reset and shared components. */
+:root,
+:root[data-theme="dark"]{
+  /* Core Liquid Glass palette (Dark Default Showcase) */
+  --bg:#120B07;          /* deep obsidian date-skin */
+  --bg-2:#1A100A;
+  --card:#21150D;
+  --input:#170E09;
+  --ink:#F7EFE0;         /* warm palm cream text */
+  --ink-2:#C6B398;
+  --line:#382618;
+  --palm:#6F9E62;        /* palm frond green accent */
+  --on-palm:#0D180A;
+  --honey:#A86414;       /* primary date-syrup amber */
+  --dot-on:#F2C97D;
+  --band:#1D120A;        /* hero and brand panel */
+  --band-ink:#F7EFE0;
+  --band-ink-2:#D2C0A5;
+  --band-line:rgba(242,201,125,.35);
+  --band-hover:rgba(242,201,125,.1);
+  --hero-accent:#F2C97D;
+  --hero-btn:#A86414;
+  --hero-btn-ink:#F7EFE0;
+  --glow:rgba(242,201,125,.28);
+  --foot:#160D08;
+  --foot-ink:#F7EFE0;
+  --foot-ink-2:#C6B398;
+  --foot-accent:#F2C97D;
+  --err:#F2998F;
+  --focus:#F2C97D;
+  --shadow:0 14px 36px -14px rgba(0,0,0,.85);
+
+  /* Namespaced Liquid Glass tokens */
+  --lg-brand:#A86414;
+  --lg-glow:#F2C97D;
+  --lg-surface:rgba(28,18,11,.66);
+  --lg-surface-strong:rgba(24,15,9,.86);
+  --lg-edge:rgba(242,201,125,.22);
+  --lg-highlight:inset 0 1px 0 0 rgba(255,244,220,.14);
+  --lg-blur:20px;
+
+  --f-display:'Lalezar','Vazirmatn',Tahoma,sans-serif;
+  --f-body:'Vazirmatn',Tahoma,system-ui,sans-serif;
+  color-scheme:dark;
+}
+
+:root[data-theme="light"]{
+  /* Frosted Light Mode */
+  --bg:#FDF7E7;          /* same cream as the logo artwork */
+  --bg-2:#F3E8C9;
+  --card:#FFFBF0;
+  --input:#FFFDF6;
+  --ink:#2A1409;         /* deep date brown */
+  --ink-2:#6A5543;
+  --line:#E2D2AB;
+  --palm:#2F5233;        /* palm green, primary action */
+  --on-palm:#F7F0DC;
+  --honey:#A86414;
+  --dot-on:#A86414;
+  --band:#F2E0AE;        /* hero and brand panel */
+  --band-ink:#2A1409;
+  --band-ink-2:#5E4A38;
+  --band-line:rgba(42,20,9,.35);
+  --band-hover:rgba(42,20,9,.07);
+  --hero-accent:#A86414;
+  --hero-btn:#E3A63A;
+  --hero-btn-ink:#2A140A;
+  --glow:rgba(168,100,20,.28);
+  --foot:#2A140A;
+  --foot-ink:#F6EBCF;
+  --foot-ink-2:#CDB894;
+  --foot-accent:#E3A63A;
+  --err:#B3261E;
+  --focus:#A86414;
+  --shadow:0 12px 30px -14px rgba(42,20,9,.35);
+
+  /* Namespaced Liquid Glass tokens (Light Frosted) */
+  --lg-brand:#A86414;
+  --lg-glow:#E3A63A;
+  --lg-surface:rgba(255,251,240,.74);
+  --lg-surface-strong:rgba(253,247,231,.9);
+  --lg-edge:rgba(168,100,20,.24);
+  --lg-highlight:inset 0 1px 0 0 rgba(255,255,255,.78);
+  --lg-blur:20px;
+
+  color-scheme:light;
+}
+
+/* Reusable Liquid Glass surface utility */
+.lg-glass{
+  background:var(--lg-surface);
+  -webkit-backdrop-filter:blur(var(--lg-blur)) saturate(140%);
+  backdrop-filter:blur(var(--lg-blur)) saturate(140%);
+  border:1px solid var(--lg-edge);
+  box-shadow:var(--lg-highlight),var(--shadow);
+}
+
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  :root,:root[data-theme="dark"]{
+    --lg-surface:rgba(24,15,9,.96);
+    --lg-surface-strong:rgba(20,12,7,.98);
+  }
+  :root[data-theme="light"]{
+    --lg-surface:rgba(255,251,240,.96);
+    --lg-surface-strong:rgba(253,247,231,.98);
+  }
+}
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.85;margin:0}
+body.lock{overflow:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+a{color:inherit}
+button{font-family:inherit}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--lg-glow);outline-offset:2px}
+.hero :focus-visible,.auth-art :focus-visible{outline-color:var(--lg-glow)}
+section[id]{scroll-margin-top:104px}
+
+.wrap{max-width:1240px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+.logo{display:block;aspect-ratio:720 / 387;background-color:currentColor;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
+
+h2{font-family:var(--f-display);font-weight:400;font-size:clamp(2rem,5vw,3.1rem);line-height:1.4;margin:0;text-wrap:balance}
+h3{margin:0}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 24px;border-radius:99px;border:1.5px solid transparent;font-weight:600;font-size:1rem;text-decoration:none;cursor:pointer;transition:filter .15s,background .15s,border-color .15s}
+.btn:hover{filter:brightness(1.08)}
+
+/* Global motion-pause hook toggled by #motionBtn */
+html.motion-paused *,
+html.motion-paused *::before,
+html.motion-paused *::after{
+  animation-play-state:paused!important;
+}

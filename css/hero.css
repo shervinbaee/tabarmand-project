@@ -1,0 +1,359 @@
+/* Hero section and trust strip — Shayanode Liquid Glass | VIP Edition */
+/* hero: everything centered, bunch below the headline, calm amber aurora behind */
+.hero{
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  text-align:center;
+  background:
+    radial-gradient(85% 65% at 50% 0%,color-mix(in srgb,var(--lg-brand) 18%,transparent),transparent 70%),
+    linear-gradient(180deg,var(--bg) 0%,var(--band) 100%);
+  color:var(--band-ink);
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:radial-gradient(60% 52% at 50% 72%,var(--glow),transparent 72%);
+  animation:glow 8s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+
+/* Shayanode Liquid Glass atmospheric aurora layers */
+.lg-aurora{
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  overflow:hidden;
+  pointer-events:none;
+}
+.lg-flame{
+  position:absolute;
+  bottom:-190px;
+  width:74%;
+  height:420px;
+  border-radius:50%;
+  background:radial-gradient(ellipse,var(--lg-glow),var(--lg-brand) 34%,transparent 68%);
+  filter:blur(36px);
+  opacity:.72;
+  will-change:transform;
+  animation:lg-drift 24s ease-in-out infinite alternate;
+}
+.lg-flame.a{
+  left:-28%;
+  rotate:18deg;
+}
+.lg-flame.b{
+  right:-28%;
+  rotate:-18deg;
+  animation-duration:31s;
+  animation-delay:-12s;
+}
+.lg-horizon{
+  position:absolute;
+  bottom:16px;
+  left:-10%;
+  width:120%;
+  height:115px;
+  border-radius:50%;
+  background:radial-gradient(ellipse,var(--lg-glow),var(--lg-brand) 28%,transparent 72%);
+  filter:blur(24px);
+  opacity:.38;
+}
+:root[data-theme="light"] .lg-flame{
+  opacity:.42;
+}
+:root[data-theme="light"] .lg-horizon{
+  opacity:.26;
+}
+
+.drift{
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  overflow:hidden;
+}
+.dl{
+  position:absolute;
+  bottom:-40px;
+  left:var(--x);
+  width:var(--s);
+  height:calc(var(--s)*1.9);
+  fill:var(--c);
+  opacity:0;
+  animation:drift var(--t) linear var(--dl) infinite;
+}
+.hero-grid{
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:clamp(18px,4vw,34px);
+  padding-block:clamp(42px,7vw,88px) clamp(12px,2.5vw,28px);
+}
+.hero-text{
+  max-width:780px;
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  margin:0;
+  padding:6px 18px;
+  border-radius:99px;
+  border:1px solid var(--lg-edge);
+  background:var(--lg-surface);
+  box-shadow:var(--lg-highlight);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  color:var(--hero-accent);
+  font-weight:600;
+  font-size:clamp(.9rem,2.2vw,1.02rem);
+}
+.hero h1{
+  font-family:var(--f-display);
+  font-weight:400;
+  font-size:clamp(2.7rem,9.5vw,6rem);
+  line-height:1.35;
+  margin:14px 0 14px;
+  text-wrap:balance;
+  text-shadow:0 12px 34px rgba(0,0,0,.35);
+}
+:root[data-theme="light"] .hero h1{
+  text-shadow:none;
+}
+.hero h1 span{
+  display:block;
+}
+.hero h1 em{
+  font-style:normal;
+  color:var(--hero-accent);
+}
+.lead{
+  margin:0 auto;
+  max-width:34em;
+  color:var(--band-ink-2);
+  font-size:clamp(1rem,2.4vw,1.12rem);
+}
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:12px;
+  margin-top:26px;
+}
+.btn-hero{
+  position:relative;
+  overflow:hidden;
+  min-height:46px;
+  background:linear-gradient(135deg,var(--lg-glow),color-mix(in srgb,var(--lg-brand) 65%,var(--lg-glow)));
+  border-color:color-mix(in srgb,var(--lg-glow) 60%,#fff);
+  color:#180E07;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 28px -8px rgba(168,100,20,.65);
+}
+.btn-hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);
+  transform:translateX(120%);
+  animation:shine 4.5s ease-in-out 1.6s infinite;
+}
+.btn-ghost{
+  min-height:46px;
+  background:var(--lg-surface);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  border-color:var(--lg-edge);
+  box-shadow:var(--lg-highlight);
+  color:var(--band-ink);
+}
+.btn-ghost:hover{
+  background:var(--band-hover);
+  border-color:var(--lg-glow);
+}
+.bunch{
+  display:block;
+  width:min(390px,78vw);
+  height:auto;
+  overflow:visible;
+  filter:drop-shadow(0 18px 34px rgba(0,0,0,.42));
+  animation:pop 1s cubic-bezier(.2,.7,.2,1) .3s both;
+}
+.pick-date{
+  cursor:pointer;
+  transform-origin:0 0;
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),filter .22s;
+}
+.pick-date:hover{
+  transform:scale(1.18);
+  filter:drop-shadow(0 0 8px var(--lg-glow));
+}
+.pick-date.picked{
+  pointer-events:none;
+  animation:date-fall .72s cubic-bezier(.55,0,.95,.45) forwards;
+}
+.strand.kick{
+  animation:strand-kick .42s cubic-bezier(.2,.8,.3,1);
+}
+.harvest-hud{
+  width:min(440px,92vw);
+  padding:14px 18px;
+  border-radius:22px;
+  border:1px solid color-mix(in srgb,var(--lg-glow) 45%,var(--lg-edge));
+  background:
+    linear-gradient(135deg,color-mix(in srgb,var(--ink) 7%,transparent),transparent 52%),
+    var(--lg-surface-strong);
+  -webkit-backdrop-filter:blur(var(--lg-blur)) saturate(150%);
+  backdrop-filter:blur(var(--lg-blur)) saturate(150%);
+  box-shadow:var(--lg-highlight),var(--shadow);
+  text-align:start;
+  animation:rise .35s cubic-bezier(.2,.7,.2,1) both;
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .harvest-hud{
+    background:var(--card);
+  }
+}
+.harvest-prog,
+.harvest-reward{
+  display:grid;
+  gap:10px;
+}
+.harvest-top{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px 12px;
+  font-size:.9rem;
+}
+.harvest-hint,
+.harvest-demo{
+  font-size:.8rem;
+  color:var(--band-ink-2);
+}
+.harvest-demo{
+  padding:2px 10px;
+  border-radius:99px;
+  border:1px solid var(--lg-edge);
+  background:color-mix(in srgb,var(--lg-brand) 18%,var(--bg-2));
+  color:var(--hero-accent);
+  font-weight:600;
+}
+.harvest-bar{
+  height:8px;
+  overflow:hidden;
+  border-radius:99px;
+  background:color-mix(in srgb,var(--line) 80%,transparent);
+}
+.harvest-bar i{
+  display:block;
+  width:0;
+  height:100%;
+  border-radius:99px;
+  background:linear-gradient(90deg,var(--palm),var(--lg-glow));
+  box-shadow:0 0 12px -1px color-mix(in srgb,var(--lg-glow) 60%,transparent);
+  transition:width .35s cubic-bezier(.2,.7,.2,1);
+}
+.harvest-msg{
+  margin:0;
+  font-size:.92rem;
+  color:var(--band-ink-2);
+}
+.harvest-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+}
+.coupon-code{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:0 16px;
+  border-radius:14px;
+  border:1.5px dashed var(--lg-glow);
+  background:color-mix(in srgb,var(--bg) 65%,transparent);
+  color:var(--hero-accent);
+  font-family:ui-monospace,Menlo,Consolas,monospace;
+  font-size:1.05rem;
+  font-weight:800;
+  letter-spacing:.08em;
+}
+.btn-copy-code{
+  min-height:44px;
+  padding:0 18px;
+  background:linear-gradient(135deg,var(--lg-glow),color-mix(in srgb,var(--lg-brand) 65%,var(--lg-glow)));
+  border-color:color-mix(in srgb,var(--lg-glow) 65%,#fff);
+  color:#180E07;
+  font-weight:700;
+}
+.btn-regrow{
+  min-height:44px;
+  padding:0 16px;
+}
+:root[data-theme="light"] .bunch{
+  filter:drop-shadow(0 14px 26px rgba(42,20,9,.18));
+}
+.disc{
+  transform-origin:205px 272px;
+  animation:breathe 6s ease-in-out infinite alternate;
+}
+.frond{
+  transform-origin:205px 152px;
+  animation:fsway 5s ease-in-out infinite alternate;
+}
+.strand{
+  transform-origin:205px 152px;
+  animation:sway 7s ease-in-out infinite alternate;
+}
+
+/* trust strip — frosted Liquid Glass bar */
+.strip{
+  position:relative;
+  z-index:2;
+  background:var(--lg-surface);
+  -webkit-backdrop-filter:blur(var(--lg-blur)) saturate(140%);
+  backdrop-filter:blur(var(--lg-blur)) saturate(140%);
+  border-top:1px solid var(--lg-edge);
+  border-bottom:1px solid var(--lg-edge);
+  box-shadow:var(--lg-highlight);
+}
+.strip ul{
+  list-style:none;
+  margin:0;
+  padding:14px 0;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 36px;
+  justify-content:center;
+}
+.strip li{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:500;
+  font-size:.95rem;
+  color:var(--ink);
+  animation:rise .8s cubic-bezier(.2,.7,.2,1) both;
+  animation-delay:calc(800ms + var(--i,0)*130ms);
+}
+.lf{
+  width:12px;
+  height:20px;
+  fill:var(--palm);
+  flex:none;
+}
+
+@media (max-width:600px){
+  .lg-flame{
+    filter:blur(24px);
+    height:320px;
+    bottom:-150px;
+  }
+}

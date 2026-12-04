@@ -1,0 +1,69 @@
+/* Footer — Shayanode Liquid Glass | VIP Edition */
+/* footer */
+.site-foot{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:
+    radial-gradient(65% 50% at 50% 0%,color-mix(in srgb,var(--lg-brand) 18%,transparent),transparent 72%),
+    var(--foot);
+  color:var(--foot-ink);
+  border-top:1px solid var(--lg-edge);
+  box-shadow:var(--lg-highlight);
+  padding-block:52px 34px;
+}
+.foot-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);
+  gap:32px;
+}
+@media (max-width:760px){
+  .foot-grid{
+    grid-template-columns:minmax(0,1fr);
+  }
+}
+.site-foot .logo{
+  width:150px;
+  color:var(--foot-ink);
+}
+.site-foot p{
+  margin:12px 0 0;
+  color:var(--foot-ink-2);
+  font-size:.92rem;
+  max-width:26em;
+}
+.site-foot h3{
+  font-size:1rem;
+  font-weight:700;
+  margin-bottom:10px;
+  color:var(--foot-ink);
+}
+.site-foot ul{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:6px;
+  color:var(--foot-ink-2);
+  font-size:.92rem;
+}
+.site-foot a{
+  display:inline-flex;
+  align-items:center;
+  min-height:34px;
+  text-decoration:none;
+  transition:color .2s;
+}
+.site-foot a:hover{
+  color:var(--foot-accent);
+}
+.site-foot :focus-visible{
+  outline-color:var(--foot-accent);
+}
+.copy{
+  margin-top:34px;
+  padding-top:18px;
+  border-top:1px solid rgba(242,201,125,.18);
+  color:var(--foot-ink-2);
+  font-size:.85rem;
+}
